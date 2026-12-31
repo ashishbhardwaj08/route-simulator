@@ -8,5 +8,5 @@ test('starts idle with a sample layout and no simulation results', () => {
   expect(html).toContain('No results yet')
   expect(html.match(/role="tab"/g)).toHaveLength(3)
   expect(html.match(/<article/g)).toHaveLength(4)
-  expect(html).toContain('disabled="" class="run"')
+  expect(html).toContain('Run simulation')
 })

@@ -18,15 +18,15 @@ header,.panel { background:var(--surface) }
 header { padding:15px 2vw }
 h1 { font-size:19px }
 .logo { background:#3478ee; color:white; width:36px; height:36px; padding:7px; border-radius:10px; flex:none }
-[role=status] { border-left:1px solid var(--line); padding-left:20px; margin-left:8px }
-[role=status]::before,.legend span::before {
+header [role=status] { border-left:1px solid var(--line); padding-left:20px; margin-left:8px }
+header [role=status]::before,.legend span::before {
   content:""; display:inline-block; width:8px; height:8px; margin-right:8px;
   border-radius:50%; background:#30cc9d;
 }
 .legend span+span::before { background:#508fff }
 button { display:flex; align-items:center; justify-content:center; gap:8px; font-weight:500 }
 button:enabled { cursor:pointer }
-header button,select,input:not([type=checkbox],[type=range]) {
+header button,select,input:not([type=checkbox],[type=radio],[type=range]) {
   padding:9px 11px; border:1px solid var(--line); border-radius:8px;
 }
 header button:hover,.tabs button:hover { color:var(--accent) }
@@ -40,9 +40,9 @@ h2 { display:flex; align-items:center; gap:10px; padding:0 20px; border-bottom:1
 h2,h3 { font-size:16px; font-weight:600 }
 h2 svg { width:18px; color:var(--accent) }
 .badge { color:var(--accent); background:#458aff1a; font-size:12px; padding:4px 10px; border-radius:20px }
-select,input:not([type=checkbox]) { display:block; width:100%; margin-top:8px; background:var(--bg); color:var(--ink); opacity:1 }
+select,input:not([type=checkbox],[type=radio]) { display:block; width:100%; margin-top:8px; background:var(--bg); color:var(--ink); opacity:1 }
 input { accent-color:#478cff }
-input[type=checkbox] { width:16px; height:16px }
+input[type=checkbox],input[type=radio] { width:16px; height:16px }
 .run { width:100%; background:#275dc0; color:#d4e4ff; padding:12px; border-radius:8px; cursor:not-allowed }
 .canvas {
   min-height:380px; position:relative;
@@ -50,8 +50,8 @@ input[type=checkbox] { width:16px; height:16px }
 }
 .canvas span {
   position:absolute; translate:-50% -50%; display:grid; place-items:center;
-  background:#2767cf; border:2px solid #8abcff; color:white; font:bold 12px sans-serif;
-  width:29px; height:29px; border-radius:50%; box-shadow:0 0 0 5px #428aff20;
+  background:#508fff; border:1px solid #9ec6ff; color:white;
+  width:min(11px,3.4cqmin); aspect-ratio:1; border-radius:50%; box-shadow:0 0 0 2px #428aff20;
 }
 .canvas .depot { background:#078765; border-color:#76ffda; box-shadow:0 0 0 6px #20dcad25; width:34px; height:34px; border-radius:10px }
 .tabs button { flex:1; border-bottom:2px solid transparent }
@@ -70,5 +70,20 @@ dialog::backdrop { background:#040814aa }
   .workspace { grid-row:1 }
   header { flex-wrap:wrap; padding:12px; gap:8px }
   h1 { font-size:16px; width:calc(100% - 48px) }
-  [role=status] { margin:0; padding:0; border:none }
+  header [role=status] { margin:0; padding:0; border:none }
 }
+.canvas.roads { background:var(--bg) }
+.canvas { container-type:size }
+.canvas .depot { width:min(34px,8cqmin); height:min(34px,8cqmin) }
+#seed { margin-top:0 }
+.run:enabled { background:#2563eb; color:white; cursor:pointer }
+.app { --greedy:#70afff; --two:#ffb44d; --or:#e792ff; --exact:#36dbab }
+.light { --greedy:#195aca; --two:#ad5100; --or:#9629ac; --exact:#007659 }
+table { width:100%; font-size:12px; font-variant-numeric:tabular-nums; text-align:right }
+th,td { padding:10px 3px; border-bottom:1px solid var(--line) }
+th:first-child,td label { text-align:left }
+td label { display:flex; align-items:center; gap:5px; overflow-wrap:anywhere; cursor:pointer }
+td input { flex:none; accent-color:currentColor }
+tr:has(:checked) { background:#458aff15 }
+.legend { flex-wrap:wrap }
+.cards strong { font-size:clamp(16px,4cqw,24px) }
